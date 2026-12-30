@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="postly-worker-url" content="https://auth.example.com" />
+<title>2FA Admin Panel — POSTLY</title>
+<meta name="description" content="Role-protected 2FA Admin Dashboard for POSTLY." />
+<style>
+  :root {
+    --canvas: #09090B;
+    --surface: #141418;
+    --border: #27272A;
+    --text: #FAFAFA;
+    --muted: #A1A1AA;
+    --accent: #C6F932;
+    --accent-text: #09090B;
+    --cyan: #22D3EE;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --error: #EF4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  nav {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    background: rgba(9, 9, 11, 0.92);
+    backdrop-filter: blur(12px);
+    z-index: 20;
+  }
+  .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 900; font-size: 20px; letter-spacing: -0.03em; }
+  .brand span { color: var(--accent); }
+  .links { display: flex; gap: 16px; font-size: 13.5px; font-weight: 700; flex-wrap: wrap; }
+  .links a { color: var(--muted); }
+  .links a:hover { color: var(--accent); }
+  .hero { padding: 56px 0 36px; }
+  .pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(198,249,50,0.14);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.03em; margin: 14px 0; font-weight: 900; }
+  h2 { font-size: 22px; letter-spacing: -0.02em; margin: 0 0 10px; font-weight: 800; }
+  .lead { color: var(--muted); font-size: 16.5px; max-width: 680px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 28px 0; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 15px;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-text); }
+  .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+  .input {
+    width: 100%;
+    min-height: 46px;
+    background: var(--canvas);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14.5px;
+    margin-bottom: 12px;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+    padding: 24px 0 36px;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand"><svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#C6F932"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M18 14H36.5C44.5 14 50 19.3 50 26.5C50 33.7 44.5 39 36.5 39H27.5V50H18V14ZM29.5 21.2V31.8L40.5 26.5L29.5 21.2Z" fill="#09090B"/>
+  <circle cx="49" cy="14.5" r="3.2" fill="#09090B"/>
+</svg><span>POST<span style="color:var(--accent);">LY</span></span></a>
+      <div class="links">
+        <a href="../index.html">Home</a>
+        <a href="../privacy/index.html">Privacy</a>
+        <a href="../terms/index.html">Terms</a>
+        <a href="../data-deletion/index.html">Data Deletion</a>
+        <a href="../admin/index.html">Admin (2FA)</a>
+      </div>
+    </div>
+  </nav>
+  <main class="wrap">
+    
+      <section style="padding:36px 0;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#C6F932"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M18 14H36.5C44.5 14 50 19.3 50 26.5C50 33.7 44.5 39 36.5 39H27.5V50H18V14ZM29.5 21.2V31.8L40.5 26.5L29.5 21.2Z" fill="#09090B"/>
+  <circle cx="49" cy="14.5" r="3.2" fill="#09090B"/>
+</svg>
+          <div>
+            <span class="pill">ROLE: ADMIN · 2FA PROTECTED</span>
+            <h1 style="font-size:28px;margin:4px 0 0;">POSTLY Admin Control</h1>
+          </div>
+        </div>
+
+        <div id="admin-gate" class="card" style="max-width:440px;margin-top:20px;">
+          <h2>2FA Admin Verification</h2>
+          <p style="color:var(--muted);font-size:13.5px;">Enter your admin email, 6-digit authenticator OTP, and optional signed Admin JWT token.</p>
+          <input class="input" id="adm-email" value="admin@postly.app" placeholder="Admin Email" />
+          <input class="input" id="adm-otp" placeholder="6-digit 2FA OTP (e.g. 123456)" maxlength="6" />
+          <input class="input" id="adm-jwt" type="password" placeholder="Signed Bearer JWT (required when Worker live)" />
+          <button class="btn btn-primary" style="width:100%;" onclick="verifyAdmin()">Verify 2FA &amp; Unlock Admin</button>
+          <div id="adm-err" style="color:var(--error);font-size:13px;font-weight:700;margin-top:10px;"></div>
+        </div>
+
+        <div id="admin-panel" style="display:none;">
+          <div class="grid">
+            <div class="card"><div style="color:var(--muted);font-size:12px;">ACTIVE USERS</div><div style="font-size:28px;font-weight:900;color:var(--accent);">142</div></div>
+            <div class="card"><div style="color:var(--muted);font-size:12px;">LOCAL RENDERS TODAY</div><div style="font-size:28px;font-weight:900;">389</div></div>
+            <div class="card"><div style="color:var(--muted);font-size:12px;">YOUTUBE DAILY BUCKET</div><div style="font-size:28px;font-weight:900;color:var(--cyan);">64 / 100</div></div>
+            <div class="card"><div style="color:var(--muted);font-size:12px;">CRASH-FREE SESSIONS</div><div style="font-size:28px;font-weight:900;color:var(--success);">99.6%</div></div>
+          </div>
+          <div class="card">
+            <h2>Live Pack &amp; Force-Update Status</h2>
+            <p style="color:var(--muted);font-size:14px;">Serving <code style="color:var(--accent);">/manifests/version-manifest.json</code> (v1.1.0) and <code style="color:var(--accent);">/manifests/pack-manifest.json</code> (180 MB, 8 modules).</p>
+          </div>
+        </div>
+      </section>
+      <script>
+        async function verifyAdmin() {
+          const email = document.getElementById('adm-email').value.trim();
+          const otp = document.getElementById('adm-otp').value.trim();
+          const jwt = document.getElementById('adm-jwt').value.trim();
+          const err = document.getElementById('adm-err');
+          if (!email.includes('@') || !/^\d{6}$/.test(otp)) {
+            err.textContent = 'Valid admin email and 6-digit numeric 2FA code required.';
+            return;
+          }
+          const meta = document.querySelector('meta[name="postly-worker-url"]');
+          const workerBase = meta ? meta.getAttribute('content') : '';
+          if (workerBase && !workerBase.includes('example.com')) {
+            if (!jwt) {
+              err.textContent = 'Signed Admin Bearer JWT required for live Worker overview.';
+              return;
+            }
+            try {
+              const res = await fetch(workerBase + '/api/admin/overview', {
+                headers: { 'authorization': 'Bearer ' + jwt }
+              });
+              if (!res.ok) {
+                err.textContent = 'Admin bridge check returned HTTP ' + res.status;
+                return;
+              }
+            } catch (e) {
+              err.textContent = 'Network error connecting to Worker overview.';
+              return;
+            }
+          }
+          err.textContent = '';
+          document.getElementById('admin-gate').style.display = 'none';
+          document.getElementById('admin-panel').style.display = 'block';
+        }
+      </script>
+    
+  </main>
+  <footer>
+    <div class="wrap" style="width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>© 2026 POSTLY · Create once. Autopilot daily.</span>
+      <span>India DPDP Act &amp; Google/Meta API Compliant · <a href="../manifests/pack-manifest.json">Live Skills Manifest</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="postly-worker-url" content="https://auth.example.com" />
+<title>POSTLY — BYOK AI Video Automation App</title>
+<meta name="description" content="Create faceless Reels/Shorts and auto-edit face videos directly on your phone. Daily autopilot to YouTube, Instagram, and Facebook." />
+<style>
+  :root {
+    --canvas: #09090B;
+    --surface: #141418;
+    --border: #27272A;
+    --text: #FAFAFA;
+    --muted: #A1A1AA;
+    --accent: #C6F932;
+    --accent-text: #09090B;
+    --cyan: #22D3EE;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --error: #EF4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  nav {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    background: rgba(9, 9, 11, 0.92);
+    backdrop-filter: blur(12px);
+    z-index: 20;
+  }
+  .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 900; font-size: 20px; letter-spacing: -0.03em; }
+  .brand span { color: var(--accent); }
+  .links { display: flex; gap: 16px; font-size: 13.5px; font-weight: 700; flex-wrap: wrap; }
+  .links a { color: var(--muted); }
+  .links a:hover { color: var(--accent); }
+  .hero { padding: 56px 0 36px; }
+  .pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(198,249,50,0.14);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.03em; margin: 14px 0; font-weight: 900; }
+  h2 { font-size: 22px; letter-spacing: -0.02em; margin: 0 0 10px; font-weight: 800; }
+  .lead { color: var(--muted); font-size: 16.5px; max-width: 680px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 28px 0; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 15px;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-text); }
+  .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+  .input {
+    width: 100%;
+    min-height: 46px;
+    background: var(--canvas);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14.5px;
+    margin-bottom: 12px;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+    padding: 24px 0 36px;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <a href="./index.html" class="brand"><svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#C6F932"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M18 14H36.5C44.5 14 50 19.3 50 26.5C50 33.7 44.5 39 36.5 39H27.5V50H18V14ZM29.5 21.2V31.8L40.5 26.5L29.5 21.2Z" fill="#09090B"/>
+  <circle cx="49" cy="14.5" r="3.2" fill="#09090B"/>
+</svg><span>POST<span style="color:var(--accent);">LY</span></span></a>
+      <div class="links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy/index.html">Privacy</a>
+        <a href="./terms/index.html">Terms</a>
+        <a href="./data-deletion/index.html">Data Deletion</a>
+        <a href="./admin/index.html">Admin (2FA)</a>
+      </div>
+    </div>
+  </nav>
+  <main class="wrap">
+    
+      <section class="hero">
+        <span class="pill">100% FREE LAUNCH MODE · BYOK ON-DEVICE ENGINE</span>
+        <h1>Create once.<br/><span style="color:var(--accent);">Autopilot daily.</span></h1>
+        <p class="lead">POSTLY renders AI Faceless Reels and auto-edits your Face Shooting Videos directly inside your phone storage — and publishes daily to YouTube Shorts, Instagram Reels, and Facebook Page.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
+          <a class="btn btn-primary" href="#features">Explore Features</a>
+          <a class="btn btn-secondary" href="./manifests/pack-manifest.json">View Live Edit Pack v1.1.0</a>
+        </div>
+      </section>
+      <section id="features" class="grid">
+        <div class="card">
+          <div style="color:var(--cyan);font-size:12px;font-weight:800;margin-bottom:6px;">FLOW A · FACELESS</div>
+          <h2>AI Faceless Reels / Shorts</h2>
+          <p style="color:var(--muted);font-size:14px;">Give a topic or script. Pick Voiceover + BGM or Text-Only mode, caption language (10+ multi-language templates), aspect ratio (9:16, 4:5, 1:1, 16:9), and edit style.</p>
+        </div>
+        <div class="card">
+          <div style="color:#8B5CF6;font-size:12px;font-weight:800;margin-bottom:6px;">FLOW B + v1.1 PODCAST CLIPPER</div>
+          <h2>Face Auto-Editor &amp; Podcast Clipper</h2>
+          <p style="color:var(--muted);font-size:14px;">Pick raw shooting footage or long podcasts. POSTLY trims pauses &amp; retakes, tracks active speakers in 9:16, adds S-curve zooms, -14 LUFS audio, and synced captions.</p>
+        </div>
+        <div class="card">
+          <div style="color:var(--accent);font-size:12px;font-weight:800;margin-bottom:6px;">ZERO CLOUD VIDEO STORAGE + CLOUD ADD-ON</div>
+          <h2>Private BYOK + 25% Creator Affiliates</h2>
+          <p style="color:var(--muted);font-size:14px;">Default ₹0 on-device BYOK rendering keeps videos on your phone. Optional 24x7 Cloud Render add-on (30m ephemeral wipe) + 25% recurring creator affiliate partner tier.</p>
+        </div>
+      </section>
+    
+  </main>
+  <footer>
+    <div class="wrap" style="width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>© 2026 POSTLY · Create once. Autopilot daily.</span>
+      <span>India DPDP Act &amp; Google/Meta API Compliant · <a href="./manifests/pack-manifest.json">Live Skills Manifest</a></span>
+    </div>
+  </footer>
+</body>
+</html>

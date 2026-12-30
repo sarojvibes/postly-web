@@ -1,0 +1,12 @@
+{
+  "appName": "POSTLY",
+  "latestAppVersion": "1.1.0",
+  "minSupportedAppVersion": "1.1.0",
+  "latestPackVersion": "1.1.0",
+  "minSupportedPackVersion": "1.1.0",
+  "forceUpdate": true,
+  "title": "POSTLY v1.1.0 · Podcast Clipper & Multi-Language Pack",
+  "message": "Mandatory update adds v1.1 Podcast / Long Video Clipper skills, 10+ Multi-Language Templates, Quota Guardrails & optional Cloud Render Add-on.",
+  "updateStoreUrl": "https://play.google.com/store/apps/details?id=com.postly.app",
+  "packManifestUrl": "./pack-manifest.json"
+}

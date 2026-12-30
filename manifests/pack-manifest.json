@@ -1,0 +1,98 @@
+{
+  "packVersion": "1.1.0",
+  "updatedAt": "2026-12-30",
+  "totalSizeMb": 180,
+  "supportedFeatures": [
+    "faceless-reels",
+    "face-auto-editor",
+    "podcast-clipper",
+    "multi-language-templates"
+  ],
+  "supportedAspectRatios": ["9:16", "4:5", "1:1", "16:9"],
+  "supportedCaptionLanguages": [
+    "English",
+    "Hinglish",
+    "Hindi",
+    "Spanish",
+    "Portuguese",
+    "French",
+    "Arabic",
+    "Indonesian",
+    "Japanese",
+    "Korean"
+  ],
+  "modules": [
+    {
+      "id": "whisper-speech-base",
+      "category": "model",
+      "forFeatures": ["face-auto-editor", "podcast-clipper"],
+      "name": "On-Device Whisper Speech & Silence Detector",
+      "version": "1.1.0",
+      "sizeMb": 142,
+      "required": true
+    },
+    {
+      "id": "skills-faceless-reels",
+      "category": "skills",
+      "forFeatures": ["faceless-reels"],
+      "name": "AI Faceless Reels & Shorts Skill Pack (HPV Script, Text-Only Kinetic, Voiceover Prompts)",
+      "version": "1.1.0",
+      "sizeMb": 2,
+      "required": true
+    },
+    {
+      "id": "skills-face-auto-editor",
+      "category": "skills",
+      "forFeatures": ["face-auto-editor"],
+      "name": "Face Video AI Auto-Editor Skill Pack (Retake Cut, S-Curve Zoom, Synced Captions)",
+      "version": "1.1.0",
+      "sizeMb": 2,
+      "required": true
+    },
+    {
+      "id": "skills-podcast-clipper",
+      "category": "skills",
+      "forFeatures": ["podcast-clipper"],
+      "name": "v1.1 Podcast / Long Video Clipper Skill Pack (Viral Hook Finder & 9:16 Speaker Reframer)",
+      "version": "1.1.0",
+      "sizeMb": 4,
+      "required": true
+    },
+    {
+      "id": "presets-captions-and-styles",
+      "category": "templates",
+      "forFeatures": ["faceless-reels", "face-auto-editor"],
+      "name": "Gen-Z Caption Presets & Visual Edit Styles",
+      "version": "1.1.0",
+      "sizeMb": 4,
+      "required": true
+    },
+    {
+      "id": "templates-multi-language",
+      "category": "templates",
+      "forFeatures": ["multi-language-templates", "faceless-reels", "face-auto-editor"],
+      "name": "v1.1 Multi-Language Regional Templates (RTL Arabic, Devanagari, CJK & Hinglish)",
+      "version": "1.1.0",
+      "sizeMb": 8,
+      "required": true
+    },
+    {
+      "id": "fonts-kinetic-pack",
+      "category": "fonts",
+      "forFeatures": ["faceless-reels", "face-auto-editor", "podcast-clipper"],
+      "name": "Archivo Black, Inter, JetBrains Mono & Noto Sans Devanagari Fonts",
+      "version": "1.1.0",
+      "sizeMb": 3,
+      "required": true
+    },
+    {
+      "id": "audio-sfx-and-bgm",
+      "category": "audio",
+      "forFeatures": ["faceless-reels", "face-auto-editor", "podcast-clipper"],
+      "name": "Caused Foley SFX & Royalty-Free BGM Starter Pack",
+      "version": "1.1.0",
+      "sizeMb": 15,
+      "required": true
+    }
+  ]
+}
